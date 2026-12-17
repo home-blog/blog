@@ -80,7 +80,7 @@ jobs:
         run: echo "RELEASE_VERSION=$(node -p "require('./frontend/package.json').version")" >> "$GITHUB_ENV"
       - name: SonarQube 분석
         if: env.HAS_SONAR_TOKEN == 'true'
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
